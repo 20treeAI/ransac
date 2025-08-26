@@ -1,4 +1,11 @@
-CFLAGS ?=   -march=native -O3 -mno-avx512f
+CFLAGS ?=   -march=native -O3
+
+# Function to check if compiler supports a flag
+# returns flag if flag is supported, otherwise empty string
+check_cflag = $(shell echo "int main(){}" | $(CC) -x c - $(1) -o /dev/null >/dev/null 2>&1 && echo $(1))
+
+# Try to add flags only if supported
+CFLAGS += $(call check_cflag,-mno-avx512f)
 
 # The following conditional statement appends "-std=gnu99" to CFLAGS when the
 # compiler does not define __STDC_VERSION__.  The idea is that many older
